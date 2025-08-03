@@ -12,8 +12,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowLeft, Briefcase } from "lucide-react"
 import Link from "next/link"
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css"; // Quill styles
+import dynamic from "next/dynamic";
+
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+import "react-quill/dist/quill.snow.css"; // keep this as-is
 
 export default function AddJobPage() {
   const router = useRouter()
