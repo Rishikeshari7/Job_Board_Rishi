@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  company     String
+  location    String
+  type        JobType
+  category    JobCategory
+  description String
+  requirements String?
+  benefits    String?
+  salaryMin   Int?
+  salaryMax   Int?
+  experience  ExperienceLevel
+  companyLogo String?
+  companySize String?
+  applicationUrl String?
+  isActive    Boolean     @default(true)
+  views       Int         @default(0)
+  postedAt    DateTime    @default(now())
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+enum JobType {
+  REMOTE
+  ONSITE
+  HYBRID
+}
+
+enum JobCategory {
+  ENGINEERING
+  DESIGN
+  MARKETING
+  SALES
+  PRODUCT
+  DATA
+  FINANCE
+  HR
+  OPERATIONS
+  CUSTOMER_SUCCESS
+  OTHER
+}
+
+enum ExperienceLevel {
+  ENTRY
+  MID
+  SENIOR
+  LEAD
+  EXECUTIVE
+}
